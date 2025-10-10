@@ -21,7 +21,6 @@ parameters {
  }
 transformed parameters {
   // We transform the covariance matrices' variance to SD.
-  // -GP- Check all alpha_sqrt and alpha_sqrt_b and their use.
   real<lower=0> alpha_sqrt;  // SD for the errors.
   real <lower=0> alpha_sqrt_b[n_c];  // SD for the coefficients.
   alpha_sqrt = sqrt(alpha);
@@ -64,11 +63,11 @@ model {
   // P(< 1) ~ 95%.
   rho_b  ~ gamma(0.5, 2);
   // Prior on the variance of the residuals. This prior specifies that
-  // P(< 0.1) ~ 0.13, P(< 0.3) ~ 0.67, P(< 0.5) ~ 0.85, P(< 1) ~ 0.96.
-  alpha ~ inv_gamma(2, 0.35);
+  // P(< 0.1) ~ 0.16, P(< 0.3) ~ 0.45, P(< 0.5) ~ 0.68, P(< 1) ~ 0.96.
+  alpha ~ normal(0, 0.5);
   // Prior on the spatial variance of the betas. This prior specifies that
-  // P(< 0.05) ~ 0.04, P(< 0.1) ~ 0.35, P(< 0.3) ~ 0.88, P(< 0.5) ~ 0.96.
-  alpha_b  ~ inv_gamma(2.7, 0.3);
+  // P(< 0.05) ~ 0.11, P(< 0.1) ~ 0.22, P(< 0.3) ~ 0.61, P(< 0.5) ~ 0.85.
+  alpha_b  ~ normal(0, 0.35) // inv_gamma(2.7, 0.3);
   // Proportion of outcome error that is spatial.
   w  ~ uniform(0, 1);
   // Prior for intercepts of outcome model:

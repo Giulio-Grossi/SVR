@@ -8,15 +8,26 @@
 #
 # Prior on the variance of the residuals.
 # alpha ~ inv_gamma(2, 0.35);
+# (!!) Revision: We are changing this to:
+# alpha ~ trunc_normal(mean = 0, sd = 0.5, below = 0, above = infinity)
 # 
 # Prior on the spatial variance of the betas.
 # alpha_b  ~ inv_gamma(2.7, 0.3);
+# (!!) Revision: We are changing this to:
+# alpha_b ~ trunc_normal(mean = 0, sd = 0.35, below = 0, above = infinity)
 #
 # Proportion of outcome error that is spatial.
 # w  ~ uniform(0, 1);
 
 bands <- 20
 treated_radius <- seq(0, 1, length.out = bands)
+
+# Checking the truncated normal prior.
+x <- rnorm(100000, sd = 0.35)
+x <- x[x > 0]
+mean(3 * sqrt(x))
+hist(x, freq = FALSE)
+round(sapply(c(0.05, 0.1, 0.3, 0.5, 1), function(y) mean(x < y)), 2)
 
 # covariance matrix of the beta GP 
 Sigma <- (curr_alpha * (exp(- D_xloc ^ 2 / (2*(curr_rho ^ 2)))) + 

@@ -25,7 +25,8 @@ transformed parameters{
 // 'y' to be normally distributed with mean 'mu'
 // and standard deviation 'sigma'.
 model {
-  sigma_sq ~ inv_gamma(4,2); // implies that P(ssq < 1) ~ 85%.
+  sigma_sq ~ normal(0, 0.5);
+  // Before revision: inv_gamma(4,2); // implies that P(ssq < 1) ~ 85%.
   gp1  ~ normal(0,1) ;
   
   // observational model
